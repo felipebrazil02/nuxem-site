@@ -149,13 +149,13 @@ textarea { min-height: 110px; }
 /* Consentimento: fixo para não causar deslocamento de layout. */
 .consent-banner {
   position: fixed; left: 20px; right: 20px; bottom: 18px; z-index: 90;
-  max-width: 920px; margin: 0 auto; padding: 20px 22px;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  max-width: 920px; margin: 0 auto; padding: 13px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
   background: #fff; color: var(--texto); border: 1px solid var(--borda); border-radius: 8px;
   box-shadow: 0 10px 34px rgba(17,46,60,.2);
 }
-.consent-banner h2 { color: var(--azul); font-size: 1.15rem; margin: 0 0 5px; }
-.consent-banner p { font-size: .83rem; line-height: 1.5; margin: 0; max-width: 610px; }
+.consent-banner h2 { color: var(--azul); font-size: 1rem; margin: 0 0 3px; }
+.consent-banner p { font-size: .8rem; line-height: 1.4; margin: 0; max-width: 640px; }
 .consent-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
 .consent-actions .btn { border: 1px solid var(--azul); cursor: pointer; padding: 11px 15px; }
 .consent-reject { background: #fff; color: var(--azul); }
@@ -189,10 +189,12 @@ footer .creditos { border-top: 1px solid #ffffff22; padding-top: 18px; font-size
 @media (max-width: 560px) {
   .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .hero { padding: 48px 0; }
-  .consent-banner { left: 12px; right: 12px; bottom: 12px; padding: 18px; display: block; }
-  .consent-banner p { font-size: .78rem; }
-  .consent-actions { margin-top: 14px; }
-  .consent-actions .btn { flex: 1; padding: 11px 8px; }
+  /* Faixa compacta no celular: o título some (continua lido por leitores de tela) para o aviso não cobrir o conteúdo. */
+  .consent-banner { left: 8px; right: 8px; bottom: 8px; padding: 11px 12px; display: block; }
+  .consent-banner h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .consent-banner p { font-size: .72rem; line-height: 1.35; }
+  .consent-actions { margin-top: 9px; }
+  .consent-actions .btn { flex: 1; min-height: 44px; padding: 10px 8px; font-size: .85rem; }
   .has-consent-banner .zap-flutuante {
     opacity: 0;
     visibility: hidden;

@@ -81,6 +81,41 @@ if (existsSync(join(raiz, 'src', 'documentos'))) cpSync(join(raiz, 'src', 'docum
 
 const ZAP = `https://wa.me/${EMPRESA.whatsappPrincipal}?text=${encodeURIComponent('Olá! Gostaria de uma cotação de óleo combustível.')}`;
 
+// Entidade única da empresa nos dados estruturados. Toda página que descreve a Nuxem usa este
+// mesmo nó (ou só o @id), para os buscadores não enxergarem várias organizações diferentes.
+const ID_ORGANIZACAO = `${EMPRESA.dominio}/#organizacao`;
+const ID_SITE = `${EMPRESA.dominio}/#site`;
+const REF_ORGANIZACAO = { '@id': ID_ORGANIZACAO };
+const telefoneE164 = EMPRESA.telefoneLink.replace('tel:', '').replace(/^\+(\d{2})(\d{2})(\d{5})(\d{4})$/, '+$1-$2-$3-$4');
+const ORGANIZACAO = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': ID_ORGANIZACAO,
+  name: 'Nuxem',
+  alternateName: 'Nuxem Oil',
+  legalName: 'Nuxem Comércio e Transporte de Óleos LTDA',
+  description: HOME.description,
+  url: `${EMPRESA.dominio}/`,
+  // logo-chama.png tem 253×140 px; o ícone de 96×96 fica abaixo do mínimo de 112 px pedido pelo Google.
+  logo: { '@type': 'ImageObject', url: `${EMPRESA.dominio}/imagens/logo-chama.png`, width: 253, height: 140 },
+  image: `${EMPRESA.dominio}/imagens/hero-usina-asfalto.webp`,
+  telephone: '+55-11-91501-1527',
+  email: EMPRESA.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'Av Brasília, 2242', addressLocality: 'Salto', addressRegion: 'SP', postalCode: '13327-896', addressCountry: 'BR' },
+  areaServed: [
+    { '@type': 'State', name: 'São Paulo' },
+    { '@type': 'State', name: 'Minas Gerais' },
+    { '@type': 'State', name: 'Paraná' },
+  ],
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'sales', telephone: '+55-11-91501-1527', email: EMPRESA.email, areaServed: 'BR', availableLanguage: 'pt-BR' },
+    { '@type': 'ContactPoint', contactType: 'customer service', telephone: telefoneE164, areaServed: 'BR', availableLanguage: 'pt-BR' },
+  ],
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+  taxID: EMPRESA.cnpj,
+  sameAs: EMPRESA.perfis,
+};
+
 // ---------- utilidades ----------
 const paginas = []; // para sitemap
 
@@ -283,36 +318,16 @@ salvar('politicadeprivacidade', layout({
 salvar('.', layout({
   title: HOME.title, description: HOME.description, caminho: '.',
   preloadHero: true,
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${EMPRESA.dominio}/#organizacao`,
-    name: 'Nuxem',
-    legalName: 'Nuxem Comércio e Transporte de Óleos LTDA',
-    description: HOME.description,
-    url: `${EMPRESA.dominio}/`,
-    logo: `${EMPRESA.dominio}/imagens/icone-nuxem.png`,
-    image: `${EMPRESA.dominio}/imagens/hero-usina-asfalto.webp`,
-    telephone: '+55-11-91501-1527',
-    email: EMPRESA.email,
-    address: { '@type': 'PostalAddress', streetAddress: 'Av Brasília, 2242', addressLocality: 'Salto', addressRegion: 'SP', postalCode: '13327-896', addressCountry: 'BR' },
-    areaServed: [
-      { '@type': 'State', name: 'São Paulo' },
-      { '@type': 'State', name: 'Minas Gerais' },
-      { '@type': 'State', name: 'Paraná' },
-    ],
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
-    vatID: EMPRESA.cnpj,
-    sameAs: EMPRESA.perfis,
-  },
+  jsonLd: ORGANIZACAO,
   jsonLdExtra: [{
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': `${EMPRESA.dominio}/#site`,
+    '@id': ID_SITE,
     name: 'Nuxem',
+    alternateName: 'Nuxem Oil',
     url: `${EMPRESA.dominio}/`,
     inLanguage: 'pt-BR',
-    publisher: { '@id': `${EMPRESA.dominio}/#organizacao` },
+    publisher: REF_ORGANIZACAO,
   }],
   conteudo: `
 <section class="site-hero"><div class="container hero-layout"><div class="hero-copy">
@@ -413,7 +428,8 @@ for (const p of PRODUTOS) {
       name: p.nome,
       description: p.description,
       inLanguage: 'pt-BR',
-      isPartOf: { '@type': 'WebSite', name: 'Nuxem', url: `${EMPRESA.dominio}/` },
+      isPartOf: { '@type': 'WebSite', '@id': ID_SITE, name: 'Nuxem', url: `${EMPRESA.dominio}/` },
+      about: REF_ORGANIZACAO,
       // A página continua indexável; não criar preços ou avaliações para obter rich results.
       url: `${EMPRESA.dominio}/produtos/${p.slug}/`,
     },
@@ -455,6 +471,15 @@ ${leituras(`produtos/${p.slug}`)}
 // PILAR — página pilar "Guia Completo do Óleo BPF"
 salvar(PILAR.slug, layout({
   title: PILAR.title, description: PILAR.description, caminho: PILAR.slug,
+  // Sem datePublished/dateModified: só entram quando houver uma data real de publicação ou revisão.
+  jsonLd: {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: PILAR.h1, description: PILAR.description, inLanguage: 'pt-BR',
+    image: `${EMPRESA.dominio}/imagens/hero-usina-asfalto.webp`,
+    author: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, url: `${EMPRESA.dominio}/` },
+    publisher: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, logo: ORGANIZACAO.logo },
+    mainEntityOfPage: `${EMPRESA.dominio}/${PILAR.slug}/`,
+  },
   conteudo: `
 <div class="pagina-topo"><div class="container">
   <h1>${PILAR.h1}</h1>
@@ -605,8 +630,9 @@ salvar(GUIA_XISTO.slug, layout({
     '@context': 'https://schema.org', '@type': 'Article',
     headline: GUIA_XISTO.h1, description: GUIA_XISTO.description,
     datePublished: '2026-10-19', dateModified: '2026-10-19', inLanguage: 'pt-BR',
-    author: { '@type': 'Organization', name: EMPRESA.nome },
-    publisher: { '@type': 'Organization', name: EMPRESA.nome },
+    author: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, url: `${EMPRESA.dominio}/` },
+    publisher: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, logo: ORGANIZACAO.logo },
+    image: `${EMPRESA.dominio}/imagens/hero-usina-asfalto.webp`,
     mainEntityOfPage: `${EMPRESA.dominio}/${GUIA_XISTO.slug}/`,
   },
   conteudo: `<div class="pagina-topo"><div class="container">
@@ -675,9 +701,10 @@ for (const p of posts) {
       datePublished: p.date,
       ...(p.updated ? { dateModified: p.updated } : {}),
       inLanguage: p.language === 'pt' ? 'pt-BR' : p.language,
-      ...(capa ? { image: `${EMPRESA.dominio}${capa}` } : {}),
-      author: { '@type': 'Organization', name: 'Nuxem' },
-      publisher: { '@type': 'Organization', name: 'Nuxem', logo: { '@type': 'ImageObject', url: `${EMPRESA.dominio}/imagens/icone-nuxem.png` } },
+      // Sem capa própria, usa a mesma imagem que a página já declara em og:image.
+      image: `${EMPRESA.dominio}${capa || '/imagens/hero-usina-asfalto.webp'}`,
+      author: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: 'Nuxem', url: `${EMPRESA.dominio}/` },
+      publisher: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: 'Nuxem', logo: ORGANIZACAO.logo },
       mainEntityOfPage: `${EMPRESA.dominio}/blog/${p.slug}/`,
     },
     conteudo: `
@@ -714,15 +741,16 @@ salvar('contato', layout({
   title: CONTATO.title, description: CONTATO.description, caminho: 'contato',
   jsonLd: {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Nuxem',
-    url: `${EMPRESA.dominio}/`,
-    logo: `${EMPRESA.dominio}/imagens/icone-nuxem.png`,
-    telephone: '+55-11-91501-1527',
-    email: EMPRESA.email,
-    address: { '@type': 'PostalAddress', streetAddress: 'Av Brasília, 2242', addressLocality: 'Salto', addressRegion: 'SP', postalCode: '13327-896', addressCountry: 'BR' },
-    vatID: EMPRESA.cnpj,
+    '@type': 'ContactPage',
+    '@id': `${EMPRESA.dominio}/contato/#webpage`,
+    url: `${EMPRESA.dominio}/contato/`,
+    name: 'Fale com a Nuxem',
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': ID_SITE },
+    about: REF_ORGANIZACAO,
+    mainEntity: REF_ORGANIZACAO,
   },
+  jsonLdExtra: [ORGANIZACAO],
   conteudo: `
 <div class="pagina-topo"><div class="container">
   <h1>Fale com a Nuxem</h1>
@@ -774,16 +802,7 @@ salvar('cobertura', layout({
   title: 'Regiões Atendidas | Óleo BPF em SP, MG e PR | Nuxem',
   description: 'Óleo BPF e combustíveis industriais com frota própria em São Paulo, Minas Gerais e Paraná: Belo Horizonte, Curitiba, Uberlândia e mais.',
   caminho: 'cobertura',
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Nuxem',
-    url: `${EMPRESA.dominio}/cobertura/`,
-    telephone: '+55-11-91501-1527',
-    email: EMPRESA.email,
-    address: { '@type': 'PostalAddress', streetAddress: 'Av Brasília, 2242', addressLocality: 'Salto', addressRegion: 'SP', postalCode: '13327-896', addressCountry: 'BR' },
-    areaServed: COBERTURA.map(e => ({ '@type': 'State', name: e.nome })),
-  },
+  jsonLd: ORGANIZACAO,
   conteudo: `
 <div class="pagina-topo"><div class="container">
   <h1>Regiões atendidas pela Nuxem</h1>
@@ -885,6 +904,30 @@ for (const [origem, destino] of mapaRedirects) {
   }
 }
 writeFileSync(join(dist, '_redirects'), [...new Set(regras)].join('\n') + '\n', 'utf8');
+
+// Página de erro em português: a Netlify serve /404.html para endereços inexistentes.
+// Fica fora do sitemap, sem canonical, sem dados estruturados e com noindex.
+writeFileSync(join(dist, '404.html'), layout({
+  title: 'Página não encontrada | Nuxem',
+  description: 'O endereço acessado não existe ou mudou. Veja os produtos, as soluções por segmento ou fale com a Nuxem.',
+  caminho: '404',
+  conteudo: `
+<section><div class="container"><div class="conteudo">
+  <h1>Página não encontrada</h1>
+  <p>O endereço acessado não existe ou mudou de lugar. Você pode continuar por um destes caminhos:</p>
+  <ul>
+    <li><a href="/produtos/">Produtos: óleo BPF, óleo de xisto e outros combustíveis industriais</a></li>
+    <li><a href="/solucoes/">Soluções por segmento</a></li>
+    <li><a href="/cobertura/">Regiões atendidas</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/contato/">Solicitar cotação</a></li>
+  </ul>
+  <p><a class="btn btn-laranja" href="/">Voltar para a página inicial</a></p>
+</div></div></section>`,
+})
+  .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
+  .replace(/<meta property="og:url"[^>]*>\n/, '')
+  .replace(/<script type="application\/ld\+json">[^]*?<\/script>\n?/g, ''), 'utf8');
 
 // ---------- sitemap e robots ----------
 // lastmod só quando há uma data real de publicação ou atualização do conteúdo; nunca a data do build.
