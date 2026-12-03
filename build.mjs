@@ -113,6 +113,7 @@ const ORGANIZACAO = {
   ],
   openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
   taxID: EMPRESA.cnpj,
+  hasMap: EMPRESA.mapaGoogle,
   sameAs: EMPRESA.perfis,
 };
 
@@ -794,7 +795,7 @@ salvar('contato', layout({
     <p><strong>WhatsApp:</strong> <a href="${ZAP}">(11) 91501-1527</a></p>
     <p><strong>Telefone:</strong> <a href="${EMPRESA.telefoneLink}">${EMPRESA.telefone}</a></p>
     <p><strong>E-mail:</strong> <a href="mailto:${EMPRESA.email}">${EMPRESA.email}</a></p>
-    <p><strong>Endereço:</strong> ${EMPRESA.endereco}</p>
+    <p><strong>Endereço:</strong> ${EMPRESA.endereco} · <a href="${EMPRESA.mapaGoogle}" target="_blank" rel="noopener">Ver no Google Maps</a></p>
     <p><strong>CNPJ:</strong> ${EMPRESA.cnpj}</p>
 </div></div></div>`}));
 
