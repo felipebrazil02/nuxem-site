@@ -33,7 +33,7 @@ export function otimizarImagens(html) {
           : /fetchpriority="high"/.test(tag) ? tamanhosHero
           : /class="foto-pagina"/.test(tag) ? '(max-width: 830px) calc(100vw - 44px), 790px'
           : tamanhosCard);
-      resultado = resultado.replace(/\s sizes="[^"]*"/, '').replace(/>$/, ` srcset="${candidatos(src, meta)}" sizes="${sizes}">`);
+      resultado = resultado.replace(/\ssizes="[^"]*"/, '').replace(/>$/, ` srcset="${candidatos(src, meta)}" sizes="${sizes}">`);
     }
     if (src === '/imagens/hero-usina-asfalto.webp' && /fetchpriority="high"/.test(tag)) {
       return `<picture class="hero-picture"><source type="image/avif" srcset="${candidatosAvif}" sizes="${tamanhosHero}">${resultado}</picture>`;
