@@ -275,3 +275,13 @@ form{max-width:none;grid-template-columns:1fr 1fr;gap:23px;padding:30px;backgrou
 .grid-2x2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .faq-regional h3{margin-top:18px}
 @media(max-width:560px){.grid-2x2{grid-template-columns:1fr}}
+
+/* Alvos de toque de pelo menos 44 px no celular (WCAG 2.2 / auditoria 02/12/2026). */
+@media(max-width:860px){
+  .menu-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  nav a{min-height:44px;display:flex;align-items:center}
+  .card a.saiba,.panel-link{display:inline-flex;align-items:center;min-height:44px}
+  .breadcrumb a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  .breadcrumb{margin-bottom:12px}
+  footer a{display:flex;align-items:center;min-height:44px;margin-bottom:0}
+}
