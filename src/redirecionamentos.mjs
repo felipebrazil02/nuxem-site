@@ -19,7 +19,7 @@ const grupos = [
   ['/produtos/oleo-a1/', ['óleo-combustível-a1-especificações-técnicas-e-aplicações', 'óleo-combustível-a1-compatibilidade-com-equipamentos']],
   ['/produtos/oleo-b1/', ['óleo-combustível-b1-especificações-e-aplicações-industriais', 'óleo-b1-otimização-de-queima-em-caldeiras']],
   ['/produtos/oleos-alternativos/', ['óleo-ocbv-para-caldeira-quando-faz-sentido', 'review-óleo-ocbv-industrial-o-que-avaliar']],
-  ['/blog/comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos/', ['óleo-de-xisto-análise-comparativa', 'óleo-bte-vs-ocbv-qual-faz-sentido']],
+  ['/blog/oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria/', ['óleo-de-xisto-análise-comparativa', 'óleo-bte-vs-ocbv-qual-faz-sentido']],
   ['/blog/oleo-de-xisto-ote-para-caldeiras-industriais-vapor-queima-e-custo/', ['óleo-de-xisto-benefícios-em-caldeiras']],
   ['/blog/como-especificar-o-oleo-combustivel-certo-para-seu-queimador/', [
     'review-de-queimadores-para-óleo-pesado', 'como-especificar-óleo-para-caldeira',
@@ -67,6 +67,8 @@ const grupos = [
   ['/blog/oleo-combustivel-para-estufas-e-secadores-agricolas/', ['oleo-combustivel-para-estufas-e-secadores-agricolas-no-parana']],
   ['/cobertura/parana/', ['oleo-combustivel-para-caldeiras-no-parana-fornecimento-continuo', 'oleo-bte-e-b1-no-parana-atendendo-restricoes-ambientais']],
   ['/cobertura/minas-gerais/', ['oleo-bpf-para-usinas-de-asfalto-no-triangulo-mineiro-e-interior-de-mg', 'fornecedor-de-oleo-bpf-em-minas-gerais-como-escolher-certo']],
+  // Comparativos de mesma intenção fundidos em 03/12/2026 no artigo "óleo de xisto ou BPF".
+  ['/blog/oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria/', ['comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos', 'oleo-de-xisto-e-oleos-alternativos-para-caldeiras-fornos-e-usinas-de-asfalto']],
   // 404 do Search Console conferidos em 21/11/2026 que têm conteúdo equivalente no site atual.
   ['/blog/manutencao-preventiva-em-sistemas-de-armazenamento-de-oleo-bpf/', ['manutencao-preventiva-armazenamento-oleo-bpf']],
   ['/blog/oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria/', ['óleo-de-xisto-vs-bpf-qual-faz-mais-sentido']],

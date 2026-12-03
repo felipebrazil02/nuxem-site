@@ -12,7 +12,7 @@ export const LEITURAS = {
   'produtos/oleo-apf': [
     ['impacto-da-viscosidade-do-oleo-bpf-na-eficiencia-da-queima', 'Viscosidade e eficiência da queima'],
     ['como-especificar-o-oleo-combustivel-certo-para-seu-queimador', 'Como especificar o combustível para seu queimador'],
-    ['comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos', 'Critérios para comparar combustíveis'],
+    ['oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria', 'Critérios para comparar combustíveis'],
   ],
   'produtos/oleo-b1': [
     ['oleo-b1-ocb1-o-que-e-diferencas-a1-a2-b2-e-quando-usar', 'Óleo B1 (OCB1): o que é e quando usar'],
@@ -25,11 +25,11 @@ export const LEITURAS = {
   ],
   'produtos/oleo-bte': [
     ['normas-anp-para-oleo-combustivel-industrial', 'Requisitos técnicos e ambientais na compra'],
-    ['comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos', 'Comparação entre BTE, BPF, xisto e alternativas'],
+    ['oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria', 'Comparação entre BTE, BPF, xisto e alternativas'],
     consumo,
   ],
   'produtos/oleos-alternativos': [
-    ['comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos', 'Como comparar as opções de combustível'],
+    ['oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria', 'Como comparar as opções de combustível'],
     ['reducao-de-custos-com-substituicao-de-oleo-combustivel', 'Como avaliar custos de substituição'],
     qualidade,
   ],

@@ -49,7 +49,7 @@ Antes de fechar a compra, confirme na documentação do produto ofertado:
 - **Ponto de fulgor e condições de manuseio:** consulte a ficha de dados de segurança.
 - **Compatibilidade com o estoque:** se o B2 vai para um tanque que hoje recebe outro produto, avalie a estabilidade da mistura antes de receber a carga.
 
-Esses pontos são os mesmos que orientam a [especificação do combustível para o queimador](/blog/como-especificar-o-oleo-combustivel-certo-para-seu-queimador/) e a [comparação entre combustíveis industriais](/blog/comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos/). A denominação B2 não substitui a ficha técnica do lote cotado.
+Esses pontos são os mesmos que orientam a [especificação do combustível para o queimador](/blog/como-especificar-o-oleo-combustivel-certo-para-seu-queimador/) e a [comparação entre combustíveis industriais](/blog/oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria/). A denominação B2 não substitui a ficha técnica do lote cotado.
 
 ## Como comparar propostas de B2
 

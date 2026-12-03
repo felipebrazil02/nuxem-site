@@ -407,7 +407,7 @@ salvar('produtos', layout({
   ${tabelaClasses()}
   ${notaTabelaClasses}
   <p>O <a href="/produtos/oleo-de-xisto/#dados-tecnicos">óleo de xisto OTE</a> tem especificação de referência própria: enxofre máximo de 1,0% em massa e PCS de 10.170 kcal/kg no catálogo publicado.</p>
-  <p>Compare valores na mesma unidade, distinguindo litros e massa, PCS e PCI. Inclua frete, rendimento, aquecimento e custos de adaptação. Veja a <a href="/blog/comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos/">comparação técnica entre combustíveis</a> e o <a href="/blog/como-especificar-o-oleo-combustivel-certo-para-seu-queimador/">guia de especificação para o queimador</a>.</p>
+  <p>Compare valores na mesma unidade, distinguindo litros e massa, PCS e PCI. Inclua frete, rendimento, aquecimento e custos de adaptação. Veja a <a href="/blog/oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria/">comparação técnica entre combustíveis</a> e o <a href="/blog/como-especificar-o-oleo-combustivel-certo-para-seu-queimador/">guia de especificação para o queimador</a>.</p>
   <h2>Dados para solicitar uma cotação</h2>
   <p>Informe cidade, volume, consumo, combustível atual, equipamento e restrições da operação. Solicite ficha técnica, ficha de dados de segurança, condições de entrega e identificação do produto. Consulte o <a href="/blog/como-preparar-uma-solicitacao-de-cotacao-de-oleo-combustivel-industrial/">roteiro de cotação</a> e as <a href="/cobertura/">regiões atendidas</a>.</p>
   <p><a class="btn btn-laranja" href="${ZAP}">Solicitar cotação de combustível</a></p>

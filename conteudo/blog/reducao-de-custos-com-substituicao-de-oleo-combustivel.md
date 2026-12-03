@@ -25,7 +25,7 @@ Para vapor, o [cálculo do consumo em caldeiras](/blog/como-calcular-consumo-de-
 - Custos de implantação, parada e treinamento quando pertinentes.
 - Manutenção e requisitos de operação previstos.
 
-Não preencha dados ausentes com uma economia prometida para outra fábrica. Se ainda não houver teste ou histórico, identifique a incerteza e avalie cenários. A [comparação entre BPF, xisto e outros combustíveis](/blog/comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos/) ajuda na triagem técnica.
+Não preencha dados ausentes com uma economia prometida para outra fábrica. Se ainda não houver teste ou histórico, identifique a incerteza e avalie cenários. A [comparação entre BPF, xisto e outros combustíveis](/blog/oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria/) ajuda na triagem técnica.
 
 ## Exemplo de retorno simples
 

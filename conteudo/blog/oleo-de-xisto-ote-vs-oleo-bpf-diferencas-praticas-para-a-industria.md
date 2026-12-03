@@ -3,7 +3,7 @@ title: "Óleo de xisto ou BPF: consumo, custo e cotação"
 description: "Compare óleo de xisto OTE e BPF por consumo, especificação e custo por energia útil. Veja condições de fornecimento e como consultar cotação de cada produto."
 date: 2026-10-03
 category: compra
-updated: 2026-11-01
+updated: 2026-12-03
 slugOriginal: ""
 ---
 
@@ -12,6 +12,12 @@ slugOriginal: ""
 O [óleo BPF](/produtos/oleo-bpf/) e o [óleo de xisto (OTE)](/produtos/oleo-de-xisto/) são opções para avaliação em processos térmicos industriais. O nome comercial não garante menor consumo, ausência de aquecimento ou atendimento ambiental: essas conclusões exigem documentação e verificação na planta.
 
 **Para consultar uma cotação na Nuxem, confira também as condições de fornecimento:** [BPF a partir de 5.000 litros por entrega](/produtos/oleo-bpf/#cotacao-bpf), sob demanda e com planejamento mensal; [óleo de xisto para consumo a partir de 200 mil litros por mês](/produtos/oleo-de-xisto/#cotacao-xisto), com planejamento mensal obrigatório e disponibilidade sob consulta. Os mínimos têm bases diferentes: entrega no BPF e consumo mensal no xisto.
+
+## Defina o objetivo da troca antes de comparar
+
+Avaliar uma alternativa ao BPF faz sentido quando existe um objetivo definido e dados para medir o resultado. Se o objetivo é reduzir custo, registre consumo e produção na mesma unidade de análise. Se é resolver instabilidade, investigue combustível, armazenamento, linha e equipamento antes de atribuir a causa a um único fator.
+
+Se a motivação é diversificar o fornecimento, compare documentação, disponibilidade e programação de entrega. Uma segunda opção precisa ser tecnicamente aprovada antes de ser tratada como contingência disponível.
 
 ## Viscosidade: transferência e atomização têm exigências diferentes
 
@@ -43,6 +49,31 @@ O segundo produto tem preço maior por massa e custo menor por energia útil nes
 
 Na planilha de comparação, identifique a origem de cada entrada: preço da proposta, característica de ficha técnica ou laudo e eficiência medida ou estimada. Um limite máximo de especificação não é automaticamente o resultado de um lote. Mantenha cenários distintos quando ainda faltar uma medição; isso evita apresentar uma estimativa comercial como desempenho comprovado.
 
+## O que muda em caldeiras, fornos e usinas de asfalto
+
+- **Caldeiras:** compare o consumo por quantidade de vapor em condições equivalentes.
+- **Fornos:** acompanhe carga, perfil térmico, produtividade e os critérios de qualidade definidos para o processo.
+- **Usinas de asfalto:** considere a demanda de secagem, a produção e as condições dos materiais, além do queimador.
+
+As soluções para [caldeiras](/solucoes/caldeiras/), [fornos e secadores](/solucoes/fornos-e-secadores/) e [usinas de asfalto](/solucoes/usinas-de-asfalto/) ajudam a direcionar a consulta. O fato de dois equipamentos utilizarem óleo não comprova que admitam a mesma especificação.
+
+## BTE e óleos alternativos na mesma comparação
+
+A comparação pode incluir outras opções além de xisto e BPF. Os nomes ajudam a identificar cada uma, mas não substituem a ficha técnica nem a análise do queimador.
+
+- [Óleo BPF](/produtos/oleo-bpf/): confirme a classe ofertada, as propriedades e as condições de transferência e queima.
+- [Óleo de xisto](/produtos/oleo-de-xisto/): identifique a especificação do OTE cotado e avalie sua compatibilidade com a instalação.
+- [Óleo BTE](/produtos/oleo-bte/): confira teor de enxofre, origem e demais propriedades, sem tratar a designação como garantia de conformidade ambiental.
+- [Óleos alternativos](/produtos/oleos-alternativos/): exija identificação clara do produto, documentação e critérios de aceitação. O termo abrange opções que não são necessariamente equivalentes.
+
+Uma opção só entra como comparável depois de passar pela avaliação técnica pertinente. Registre separadamente as propostas aprovadas, pendentes e incompatíveis. Volume mínimo, disponibilidade e prazo são confirmados para cada produto: as condições de BPF e xisto não se estendem automaticamente às demais opções.
+
+## Que documentos solicitar
+
+Peça identificação do produto, ficha técnica, ficha de dados de segurança e os documentos de qualidade pertinentes. Coloque lado a lado viscosidade com temperatura de ensaio, densidade, poder calorífico e enxofre, e acrescente os requisitos do equipamento e da planta como referência.
+
+Não aceite como prova de equivalência apenas cor, aparência ou um valor isolado de poder calorífico. Quando um dado estiver ausente, peça esclarecimento; não preencha o campo com uma característica atribuída genericamente à família do combustível.
+
 ## O que registrar antes de trocar
 
 - Fichas técnicas e identificação do combustível atual e da alternativa.
@@ -53,6 +84,8 @@ Na planilha de comparação, identifique a origem de cada entrada: preço da pro
 - Custos e prazos de entrega, além do volume disponível no tanque.
 
 A troca deve seguir um plano aprovado pelo responsável técnico. Consulte os cuidados com [compatibilidade entre lotes e formação de borra](/blog/compatibilidade-entre-lotes-de-oleo-bpf-como-evitar-borra-na-mistura/) antes de programar a descarga.
+
+Para uma avaliação na planta, defina responsáveis, condições de carga, critérios de aceitação e procedimentos para eventuais desvios. Documente as premissas econômicas separadamente dos resultados técnicos. Uma primeira entrega não valida automaticamente todos os equipamentos da empresa: registre a especificação e as condições de aprovação de cada unidade.
 
 ## Como consultar preço e fornecimento de BPF ou xisto
 
@@ -72,6 +105,10 @@ Não é possível concluir isso pelo nome do combustível. O consumo depende do 
 ### Posso usar o mesmo queimador?
 
 A compatibilidade deve ser confirmada pelo fabricante ou responsável técnico. Viscosidade, atomização, vazão, materiais e controles precisam ser avaliados antes da substituição.
+
+### BTE e óleos alternativos são equivalentes ao BPF ou ao xisto?
+
+Não por definição. Cada opção precisa de especificação, documentação e programação próprias. Compare o produto efetivamente cotado com os requisitos do queimador e da instalação antes de tratá-lo como substituto.
 
 ### Como pedir uma comparação à Nuxem?
 
