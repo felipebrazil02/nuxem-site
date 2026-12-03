@@ -1,5 +1,5 @@
 ---
-title: "Óleo de xisto para caldeiras: consumo, compatibilidade e cotação"
+title: "Óleo de xisto para caldeiras: consumo, queima e cotação"
 description: "Compare consumo e compatibilidade do xisto em caldeiras. Reúna dados de vapor e queimador para consultar fornecimento com planejamento mensal."
 date: 2026-10-02
 category: aplicacoes-xisto

@@ -1,6 +1,6 @@
 ---
-title: "Ponto de fulgor do óleo combustível: o que é e como ler no laudo"
-description: "Ponto de fulgor é a menor temperatura em que o vapor do óleo inflama no ensaio. Veja como ler o valor no laudo, a diferença para o ponto de combustão e o que muda no armazenamento."
+title: "Ponto de fulgor do óleo combustível: como ler no laudo"
+description: "Ponto de fulgor é a menor temperatura em que o vapor do óleo inflama no ensaio. Como ler no laudo, a diferença para o ponto de combustão e o armazenamento."
 date: "2026-10-18"
 updated: 2026-11-21
 slugOriginal: ""

@@ -15,7 +15,7 @@ updated: 2026-10-20
 
 O nome APF (Alto Ponto de Fluidez) indica uma família de combustíveis mais fluidos que os óleos pesados típicos. Em muitos contextos, ele é usado para se referir a um produto de viscosidade relativamente baixa, o que tende a simplificar bombeamento e partida. Mas "APF" não é uma especificação fechada como a classe de um óleo BPF: antes de comprar, você precisa confirmar os valores reais do lote ofertado.
 
-A regra é a mesma exigida para qualquer [óleo combustível industrial](/blog/comparacao-tecnica-oleo-de-xisto-bte-bpf-e-oleos-alternativos/): registrar na compra a viscosidade e a temperatura de ensaio, o teor de enxofre, o poder calorífico e as condições de armazenamento. Designação comercial puxa conversa; especificação fecha pedido.
+A regra é a mesma exigida para qualquer [óleo combustível industrial](/blog/oleo-de-xisto-ote-vs-oleo-bpf-diferencas-praticas-para-a-industria/): registrar na compra a viscosidade e a temperatura de ensaio, o teor de enxofre, o poder calorífico e as condições de armazenamento. Designação comercial puxa conversa; especificação fecha pedido.
 
 ## Os resultados da amostra APF da Nuxem
 

@@ -1,5 +1,5 @@
 ---
-title: "Abastecimento de óleo BPF: estoque, autonomia e ponto de pedido"
+title: "Abastecimento de óleo BPF: autonomia e ponto de pedido"
 description: "Planeje reposição de BPF com consumo, estoque útil, prazo confirmado e reserva. Veja o exemplo de ponto de pedido e consulte a programação de fornecimento."
 date: 2026-07-25
 slugOriginal: ""

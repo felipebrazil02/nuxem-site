@@ -1,5 +1,5 @@
 ---
-title: "Ponto de fluidez do óleo combustível: armazenamento e bombeamento"
+title: "Ponto de fluidez do óleo combustível: tanque e bombeamento"
 description: "Entenda o ponto de fluidez do óleo combustível, a diferença para ponto de fulgor e viscosidade e o efeito no armazenamento e no bombeamento no frio."
 date: "2026-10-21"
 slugOriginal: ""

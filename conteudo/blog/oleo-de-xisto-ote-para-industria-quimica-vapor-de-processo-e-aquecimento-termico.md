@@ -1,6 +1,6 @@
 ---
 title: "Óleo de xisto na indústria química, da borracha e de ração"
-description: "Como avaliar óleo de xisto OTE para vapor e aquecimento na indústria química, na vulcanização de borracha e na peletização de ração: dados do queimador, consumo e fornecimento."
+description: "Como avaliar óleo de xisto OTE para vapor e aquecimento na indústria química, borracha e ração: dados do queimador, consumo e fornecimento."
 date: 2026-10-12
 slugOriginal: ""
 updated: 2026-11-21

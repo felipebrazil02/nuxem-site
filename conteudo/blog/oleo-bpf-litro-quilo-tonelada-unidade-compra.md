@@ -1,5 +1,5 @@
 ---
-title: "Óleo BPF: quantos kg tem 1 litro e como converter em tonelada"
+title: "Óleo BPF: quantos kg tem 1 litro e como passar a tonelada"
 description: "1 t = 1.000 kg; litro vira kg pela massa específica do lote. Veja a conta, onde achar o dado no laudo e como comparar cotações por L, kg ou t."
 date: 2026-09-12
 slugOriginal: ""

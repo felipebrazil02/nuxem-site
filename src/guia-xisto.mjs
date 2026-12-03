@@ -1,7 +1,7 @@
 export const GUIA_XISTO = {
   slug: 'guia-oleo-de-xisto',
   title: 'Óleo de xisto (OTE): o que é, especificação e usos | Nuxem',
-  description: 'Óleo de xisto OTE é combustível industrial obtido do xisto betuminoso. Veja a especificação de referência (enxofre máx. 1,0%, PCS 10.170 kcal/kg), usos e diferença para o BPF.',
+  description: 'Óleo de xisto OTE: combustível industrial do xisto betuminoso. Especificação de referência (enxofre máx. 1,0%, PCS 10.170 kcal/kg), usos e diferença do BPF.',
   h1: 'Óleo de xisto OTE: o que é e para que serve na indústria',
   resumo: 'Entenda a origem do óleo de xisto OTE, suas aplicações em caldeiras, fornos e usinas de asfalto e o que avaliar na especificação antes de comprar.',
 };
