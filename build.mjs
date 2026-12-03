@@ -542,7 +542,7 @@ salvar('solucoes', layout({
 <section><div class="container">
   <p class="secao-sub">Cada operação térmica tem exigências próprias de especificação, consumo e programação. Escolha o seu segmento para ver os dados a informar na cotação, os produtos indicados e os artigos técnicos relacionados. A Nuxem atende São Paulo, Minas Gerais e Paraná com frota própria e atendimento 24 horas; confira as <a href="/cobertura/">regiões atendidas</a>.</p>
   <div class="grid grid-2x2">
-    ${SOLUCOES.map(s => `<div class="card card-foto"><img src="/imagens/${s.imagem}" alt="${s.imagemAlt}" loading="lazy"><h2>${s.nome}</h2><p>${s.resumo}</p><a class="saiba" href="/solucoes/${s.slug}/">Saiba mais →</a></div>`).join('\n    ')}
+    ${SOLUCOES.map((s, i) => `<div class="card card-foto"><img src="/imagens/${s.imagem}" alt="${s.imagemAlt}" loading="${i === 0 ? 'eager' : 'lazy'}"><h2>${s.nome}</h2><p>${s.resumo}</p><a class="saiba" href="/solucoes/${s.slug}/">Saiba mais →</a></div>`).join('\n    ')}
   </div>
 </div></section>`,
 }));

@@ -38,7 +38,7 @@ export function otimizarImagens(html) {
     if (src === '/imagens/hero-usina-asfalto.webp' && /fetchpriority="high"/.test(tag)) {
       return `<picture class="hero-picture"><source type="image/avif" srcset="${candidatosAvif}" sizes="${tamanhosHero}">${resultado}</picture>`;
     }
-    if (fotosAvif[src] && /loading="lazy"/.test(tag)) {
+    if (fotosAvif[src] && /loading="(?:lazy|eager)"/.test(tag)) {
       const srcset = fotosAvif[src].map(v => `${v.url} ${v.width}w`).join(', ');
       const sizes = resultado.match(/\bsizes="([^"]+)"/)[1];
       return `<picture><source type="image/avif" srcset="${srcset}" sizes="${sizes}">${resultado}</picture>`;
