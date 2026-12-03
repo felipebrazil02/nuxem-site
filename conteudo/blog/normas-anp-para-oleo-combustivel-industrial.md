@@ -1,5 +1,5 @@
 ---
-title: "Óleo combustível: classificação ANP e documentos para a compra"
+title: "Óleo combustível: classes da ANP e documentos da compra"
 description: "Confira classificação ANP e documentos do óleo combustível antes da compra. Diferencie especificação de produto e requisitos ambientais da instalação."
 date: 2026-07-10
 slugOriginal: ""

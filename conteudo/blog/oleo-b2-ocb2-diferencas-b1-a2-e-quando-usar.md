@@ -1,5 +1,5 @@
 ---
-title: "Óleo B2 (OCB2): enxofre, viscosidade e diferença para B1 e A2"
+title: "Óleo B2 (OCB2): enxofre, viscosidade e diferenças do B1 e A2"
 description: "OCB2 tem até 1,0% de enxofre e viscosidade até 960 mm²/s a 60 °C. Compare com OCB1 e OCA2 e veja quando o B2 faz sentido para a sua caldeira ou forno."
 date: "2026-10-11"
 slugOriginal: ""

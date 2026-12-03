@@ -34,7 +34,7 @@ export const PRODUTOS = [
     "imagem": "produto-oleo-bpf.webp",
     "imagemAlt": "Imagem ilustrativa de óleo combustível para uso industrial",
     "resumo": "Óleo combustível para caldeiras, fornos e usinas de asfalto. Compare classe, viscosidade, enxofre e custo entregue.",
-    "title": "Óleo BPF: preço, cotação e fornecimento em SP, MG e PR | Nuxem",
+    "title": "Óleo BPF: preço, cotação e entrega em SP, MG e PR | Nuxem",
     "description": "Cote óleo BPF a partir de 5.000 L por entrega em SP, MG e PR. Veja como comparar preço e frete e informe cidade, volume e consumo para a proposta.",
     "specs": [
       [
@@ -273,7 +273,7 @@ export const PRODUTOS = [
     "imagem": "produto-oleo-bpf.webp",
     "imagemAlt": "Imagem ilustrativa de óleo combustível para uso industrial",
     "resumo": "Óleo combustível OCA1 para processos térmicos compatíveis. Consulte requisitos de queima e documentação para compra.",
-    "title": "Óleo A1 (OCA1): especificação e cotação em SP, MG e PR | Nuxem",
+    "title": "Óleo A1 (OCA1): especificação e preço em SP, MG e PR | Nuxem",
     "description": "Óleo combustível A1 (OCA1) para caldeiras, fornos e usinas de asfalto em SP, MG e PR. Veja viscosidade e enxofre e peça cotação à Nuxem.",
     "specs": [
       [
@@ -596,7 +596,7 @@ export const SOLUCOES = [
     imagem: 'caldeira.webp',
     imagemAlt: 'Caldeira industrial de geração de vapor com queimador',
     resumo: 'Queima estável e fornecimento contínuo para geração de vapor sem sustos.',
-    title: 'Óleo Combustível para Caldeira Industrial | SP, MG e PR | Nuxem',
+    title: 'Óleo Combustível para Caldeira Industrial em SP, MG e PR',
     description: 'Óleo BPF e combustíveis industriais para caldeiras, com fornecimento contínuo em SP, MG e PR. Atendimento 24h e frota própria. Peça sua cotação.',
     corpo: [
       'Caldeiras industriais operam em regime contínuo, e a estabilidade da queima impacta diretamente a produção de vapor, o consumo específico e a vida útil do equipamento. Variações no combustível aparecem na chama, no rendimento e na manutenção.',
@@ -664,7 +664,7 @@ export const SOLUCOES = [
     imagem: 'forno-industrial.webp',
     imagemAlt: 'Forno industrial de alta temperatura',
     resumo: 'Combustível para fornos, estufas e secadores, com especificação alinhada ao queimador e ao processo.',
-    title: 'Óleo Combustível para Fornos e Secadores | SP, MG e PR | Nuxem',
+    title: 'Óleo Combustível para Fornos e Secadores: SP, MG, PR | Nuxem',
     description: 'Óleo BPF e óleo de xisto para fornos, estufas e secadores industriais em SP, MG e PR. Informe queimador e consumo e solicite cotação à Nuxem.',
     corpo: [
       'Fornos, estufas e secadores trabalham com cargas térmicas e arranjos de combustão muito diferentes. Por isso o combustível deve ser avaliado pelo processo e pelo queimador, e não apenas pela temperatura de trabalho.',
@@ -697,7 +697,7 @@ export const SOLUCOES = [
 export const SETORES_BPF_XISTO = ['oleo-bpf-para-a-industria-de-papel-e-celulose', 'oleo-bpf-para-industria-textil-vapor-em-tinturarias-e-lavanderias', 'oleo-bpf-para-a-industria-ceramica-fornos-secadores-e-abastecimento', 'oleo-bpf-para-laticinios-e-agroindustria-de-leite-em-mg', 'oleo-bpf-para-geracao-de-vapor-na-industria-de-alimentos'];
 
 export const HOME = {
-  title: 'Fornecedor de Óleo BPF e Óleo de Xisto em SP, MG e PR | Nuxem',
+  title: 'Fornecedor de Óleo BPF e Óleo de Xisto em SP, MG, PR | Nuxem',
   description: 'Óleo BPF, óleo de xisto e combustíveis industriais para caldeiras, usinas de asfalto e fundições em SP, MG e PR. Frota própria e atendimento 24h.',
   heroTitulo: 'Óleo BPF e combustíveis industriais para sua operação não parar',
   heroTexto: 'Fornecimento para caldeiras, usinas de asfalto e fundições em São Paulo, Minas Gerais e Paraná — com frota própria, produção sob demanda e atendimento 24 horas.',
@@ -791,7 +791,7 @@ export const COBERTURA = [
 export const PILAR = {
   slug: 'guia-oleo-bpf',
   title: 'O que é óleo BPF? Classes A1, A2, B1, B2 e usos | Nuxem',
-  description: 'Óleo BPF (Baixo Ponto de Fluidez) é óleo combustível pesado para caldeiras, fornos e usinas de asfalto. Veja as classes ANP: enxofre até 2,0% ou 1,0% e viscosidade até 620 ou 960 mm²/s.',
+  description: 'Óleo BPF (Baixo Ponto de Fluidez) é óleo combustível pesado para caldeiras e fornos. Classes ANP: enxofre até 2,0% ou 1,0% e viscosidade até 620 ou 960 mm²/s.',
   h1: 'Óleo BPF: o que é, tipos e aplicações na indústria',
   resumo: 'Entenda o significado de BPF, onde o combustível é utilizado e como comparar os tipos e a especificação antes de comprar para caldeiras, fornos ou usinas de asfalto.',
   secoes: [

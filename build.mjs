@@ -373,7 +373,7 @@ salvar('.', layout({
 
 // PRODUTOS (índice) — com schema ItemList para rich snippet
 salvar('produtos', layout({
-  title: 'Óleo combustível industrial: BPF, A1, B1, xisto e BTE | Nuxem',
+  title: 'Óleo combustível industrial: BPF, A1, B1, xisto, BTE | Nuxem',
   description: 'Compare os óleos combustíveis industriais: BPF, OCA1, OCB1, APF, xisto OTE e BTE. Veja enxofre e viscosidade por classe ANP e peça cotação em SP, MG e PR.',
   caminho: 'produtos',
   jsonLd: {
@@ -530,7 +530,7 @@ salvar(PILAR.slug + '/faq', layout({
 
 // SOLUÇÕES (índice)
 salvar('solucoes', layout({
-  title: 'Soluções por Segmento | Caldeiras, Asfalto e Fundições | Nuxem',
+  title: 'Soluções por Segmento: Caldeiras, Asfalto, Fundições | Nuxem',
   description: 'Combustível industrial para usinas de asfalto, caldeiras, fundições, fornos e secadores em SP, MG e PR. Veja a solução para a sua operação.',
   caminho: 'solucoes',
   conteudo: `

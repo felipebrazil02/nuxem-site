@@ -285,3 +285,12 @@ form{max-width:none;grid-template-columns:1fr 1fr;gap:23px;padding:30px;backgrou
   .breadcrumb{margin-bottom:12px}
   footer a{display:flex;align-items:center;min-height:44px;margin-bottom:0}
 }
+/* Leitura no celular: corpo do texto em 16 px e textos de apoio em pelo menos 14 px (auditoria 03/12/2026). */
+@media(max-width:560px){
+  .conteudo,.conteudo p,.conteudo ul,.conteudo ol,.conteudo li{font-size:16px}
+  .card p,.site-home section.alt .card-foto p,.grid-4 .card p,.editorial-card p,.hero-copy p,.pagina-topo p.resumo,.quote-panel p{font-size:15px}
+  .card a.saiba,.editorial-card b,.panel-link,footer a,footer p{font-size:14px!important}
+  .breadcrumb{font-size:12px;letter-spacing:.4px}
+  .specs td,table.specs td,.specs th{font-size:14px}
+  footer .creditos{font-size:12px}
+}

@@ -1,6 +1,6 @@
 ---
-title: "Óleo de xisto (OTE) na usina de asfalto: como avaliar e comprar"
-description: "Como testar o óleo de xisto no queimador da usina de asfalto: consumo comparável, especificação (enxofre máx. 1,0% na referência do OTE) e fornecimento a partir de 200 mil L/mês."
+title: "Óleo de xisto (OTE) na usina de asfalto: avaliar e comprar"
+description: "Como testar óleo de xisto no queimador da usina de asfalto: consumo comparável, enxofre máx. 1,0% (referência OTE) e fornecimento a partir de 200 mil L/mês."
 date: 2026-09-22
 slugOriginal: ""
 updated: 2026-11-21

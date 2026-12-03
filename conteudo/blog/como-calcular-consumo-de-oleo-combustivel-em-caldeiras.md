@@ -1,5 +1,5 @@
 ---
-title: "Consumo de óleo BPF em caldeiras: fórmula e exemplo de cálculo"
+title: "Consumo de óleo BPF em caldeiras: fórmula e exemplo"
 description: "Estime consumo de BPF em kg/h, L/h e por tonelada de vapor. Veja fórmula, exemplo e dados para transformar a previsão em consulta de fornecimento."
 date: 2026-07-16
 category: operacao
