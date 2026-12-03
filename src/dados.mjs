@@ -13,7 +13,9 @@ export const EMPRESA = {
   endereco: 'Av Brasília, 2242 - Vila Norma, Salto/SP, CEP 13327-896',
   cnpj: '47.626.641/0001-10',
   // Perfis oficiais da empresa fora do site (schema sameAs).
-  perfis: ['https://www.instagram.com/nuxemoil/'],
+  // Perfil da Empresa no Google ("Nuxem Comércio de Óleos"), pelo identificador fixo do local.
+  mapaGoogle: 'https://www.google.com/maps?cid=16517854206041093968',
+  perfis: ['https://www.instagram.com/nuxemoil/', 'https://www.google.com/maps?cid=16517854206041093968'],
   // Chave pública do IndexNow (Bing); o arquivo <chave>.txt é gerado na raiz do site.
   indexNowKey: 'a8d0465dafd8afc044d06d5a1933bf4c',
   regiao: 'todo o estado de São Paulo, Minas Gerais e Paraná',
