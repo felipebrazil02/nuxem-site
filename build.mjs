@@ -205,8 +205,9 @@ function trilha(caminho, nomePagina) {
     itemListElement: itens.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.nome, item: it.url })),
   };
 }
-// Páginas de blog com título longo perdem o sufixo da marca para não serem cortadas nos resultados do Google.
-const tituloBlog = titulo => (`${titulo} | Blog Nuxem`.length <= 66 ? `${titulo} | Blog Nuxem` : titulo);
+// Páginas de blog com título longo perdem o sufixo da marca para não serem cortadas nos resultados do Google
+// (o corte começa por volta de 60 caracteres).
+const tituloBlog = titulo => (`${titulo} | Blog Nuxem`.length <= 60 ? `${titulo} | Blog Nuxem` : titulo);
 function layout({ title, description, caminho, conteudo, ogImage, jsonLd, jsonLdExtra = [], crumbNome, preloadHero, studioArticleId, studioContentHash, language = 'pt' }) {
   const url = `${EMPRESA.dominio}${caminho === '.' ? '/' : `/${caminho.replace(/\\/g, '/')}/`}`;
   const trilhaLd = trilha(caminho, crumbNome || title.split('|')[0].trim());
@@ -1004,12 +1005,12 @@ if (blogBackup && existsSync(blogBackup)) {
       }
       const novo = tituloDesc || titulo || tituloSlug;
       const titleAtual = html.match(/<title>([^<]*)<\/title>/);
-      const esperado = `${novo} | Blog Nuxem`;
+      const esperado = tituloBlog(novo);
       const mudouTitulo = novo !== titulo || !titleAtual || titleAtual[1].trim() !== esperado;
       if (mudouTitulo) {
         titulo = novo;
         html = html
-          .replace(/<title>[^<]*\| Blog Nuxem<\/title>/, `<title>${titulo} | Blog Nuxem</title>`)
+          .replace(/<title>[^<]*<\/title>/, `<title>${tituloBlog(titulo)}</title>`)
           .replace(/<h1>[^<]*<\/h1>/, `<h1>${titulo}</h1>`)
           .replace(/"headline":"[^"]*"/, `"headline":"${titulo}"`);
       }
