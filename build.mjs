@@ -46,10 +46,22 @@ try {
 } catch (error) {}
 gtag('js', new Date());
 gtag('config', '${EMPRESA.gaId}');
-const tag = document.createElement('script');
-tag.async = true;
-tag.src = 'https://www.googletagmanager.com/gtag/js?id=${EMPRESA.gaId}';
-document.head.appendChild(tag);
+// A biblioteca do Google só é baixada depois que a página carrega (ou na primeira interação),
+// para não disputar o processador com o primeiro desenho. A fila acima guarda consentimento e eventos até lá.
+let loaded = false;
+const load = () => {
+  if (loaded) return;
+  loaded = true;
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=${EMPRESA.gaId}';
+  document.head.appendChild(tag);
+};
+for (const name of ['pointerdown', 'keydown', 'touchstart', 'scroll']) {
+  window.addEventListener(name, load, { once: true, passive: true });
+}
+if (document.readyState === 'complete') setTimeout(load, 2000);
+else window.addEventListener('load', () => setTimeout(load, 2000), { once: true });
 })();
 </script>
 ` : '';
@@ -542,7 +554,7 @@ salvar('solucoes', layout({
 <section><div class="container">
   <p class="secao-sub">Cada operação térmica tem exigências próprias de especificação, consumo e programação. Escolha o seu segmento para ver os dados a informar na cotação, os produtos indicados e os artigos técnicos relacionados. A Nuxem atende São Paulo, Minas Gerais e Paraná com frota própria e atendimento 24 horas; confira as <a href="/cobertura/">regiões atendidas</a>.</p>
   <div class="grid grid-2x2">
-    ${SOLUCOES.map((s, i) => `<div class="card card-foto"><img src="/imagens/${s.imagem}" alt="${s.imagemAlt}" loading="${i === 0 ? 'eager' : 'lazy'}"><h2>${s.nome}</h2><p>${s.resumo}</p><a class="saiba" href="/solucoes/${s.slug}/">Saiba mais →</a></div>`).join('\n    ')}
+    ${SOLUCOES.map((s, i) => `<div class="card card-foto"><img src="/imagens/${s.imagem}" alt="${s.imagemAlt}" ${i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}><h2>${s.nome}</h2><p>${s.resumo}</p><a class="saiba" href="/solucoes/${s.slug}/">Saiba mais →</a></div>`).join('\n    ')}
   </div>
 </div></section>`,
 }));
