@@ -35,11 +35,14 @@ after(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-function run(script, hostname, consent, existingQueue = []) {
+// trigger: 'load' (página carregou e o prazo venceu), um nome de evento de interação, ou null (nada aconteceu ainda).
+function run(script, hostname, consent, existingQueue = [], trigger = 'load') {
   const loads = [];
   let storageReads = 0;
-  const window = { dataLayer: existingQueue };
-  const context = { window, location: { hostname }, localStorage: { getItem(key) {
+  const listeners = {};
+  const timers = [];
+  const window = { dataLayer: existingQueue, addEventListener(name, fn) { (listeners[name] ||= []).push(fn); } };
+  const context = { window, setTimeout(fn, ms) { timers.push({ fn, ms }); }, location: { hostname }, localStorage: { getItem(key) {
     storageReads++;
     assert.equal(key, 'nuxem_consent_v1');
     if (consent === 'throws') throw new Error('Storage unavailable');
@@ -48,7 +51,12 @@ function run(script, hostname, consent, existingQueue = []) {
     loads.push({ ...node, queue: JSON.parse(JSON.stringify(window.dataLayer.map(args => Array.from(args)))) });
   } } } };
   runInNewContext(script, context);
-  return { window, loads, storageReads, events: JSON.parse(JSON.stringify(window.dataLayer.map(args => Array.from(args)))) };
+  const loadsBeforeTrigger = loads.length;
+  if (trigger) {
+    for (const fn of listeners[trigger] || []) fn();
+    for (const t of timers.splice(0)) t.fn();
+  }
+  return { window, loads, loadsBeforeTrigger, listeners, timers, storageReads, events: JSON.parse(JSON.stringify(window.dataLayer.map(args => Array.from(args)))) };
 }
 
 for (const hostname of ['nuxemoil.com.br', 'www.nuxemoil.com.br']) {
@@ -89,6 +97,24 @@ for (const hostname of ['localhost', '127.0.0.1', '[::1]', '', 'deploy-preview-4
     }
   });
 }
+
+test('Google library waits for page load plus a delay, or the first interaction, and loads only once', () => {
+  const idle = run(bootstrap, 'nuxemoil.com.br', 'granted', [], null);
+  assert.equal(idle.loads.length, 0, 'nothing is downloaded while the page is still loading');
+  assert.equal(idle.events.at(-1)[0], 'config', 'consent and config are queued right away');
+  for (const name of ['pointerdown', 'keydown', 'touchstart', 'scroll', 'load']) assert.equal(idle.listeners[name].length, 1);
+
+  const loaded = run(bootstrap, 'nuxemoil.com.br', null);
+  assert.equal(loaded.loadsBeforeTrigger, 0);
+  assert.equal(loaded.loads.length, 1);
+
+  const touched = run(bootstrap, 'nuxemoil.com.br', null, [], 'pointerdown');
+  assert.equal(touched.loads.length, 1, 'first interaction loads it immediately');
+  for (const fn of touched.listeners.load) fn();
+  for (const t of touched.timers) { assert.equal(t.ms, 2000); t.fn(); }
+  for (const fn of touched.listeners.scroll) fn();
+  assert.equal(touched.loads.length, 1, 'never loads twice');
+});
 
 test('bootstrap reuses an existing queue and no static Google loader bypasses the host check', () => {
   const queue = [['existing']];

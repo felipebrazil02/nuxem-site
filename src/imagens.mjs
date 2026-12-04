@@ -26,16 +26,19 @@ export function otimizarImagens(html) {
     const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
     const meta = manifesto[src];
     if (!meta) return tag;
+    // Imagem principal da home: prioridade alta e sem atributo loading.
+    // Cards com prioridade (como o primeiro de /solucoes/) trazem loading="eager" e seguem com tamanhos de card.
+    const ehHero = /fetchpriority="high"/.test(tag) && !/\bloading=/.test(tag);
     let resultado = tag.replace(/\s(?:width|height)="[^"]*"/g, '').replace(/>$/, ` width="${meta.width}" height="${meta.height}">`);
     if (meta.variants.length && !/\bsrcset=/.test(tag)) {
       const sizes = tag.match(/\bsizes="([^"]+)"/)?.[1]
         || (src.endsWith('logo-chama.png') ? '(max-width: 860px) 83px, 94px'
-          : /fetchpriority="high"/.test(tag) ? tamanhosHero
+          : ehHero ? tamanhosHero
           : /class="foto-pagina"/.test(tag) ? '(max-width: 830px) calc(100vw - 44px), 790px'
           : tamanhosCard);
       resultado = resultado.replace(/\ssizes="[^"]*"/, '').replace(/>$/, ` srcset="${candidatos(src, meta)}" sizes="${sizes}">`);
     }
-    if (src === '/imagens/hero-usina-asfalto.webp' && /fetchpriority="high"/.test(tag)) {
+    if (src === '/imagens/hero-usina-asfalto.webp' && ehHero) {
       return `<picture class="hero-picture"><source type="image/avif" srcset="${candidatosAvif}" sizes="${tamanhosHero}">${resultado}</picture>`;
     }
     if (fotosAvif[src] && /loading="(?:lazy|eager)"/.test(tag)) {
