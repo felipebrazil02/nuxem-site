@@ -133,3 +133,37 @@ test('APF, A1, B1 and BTE product pages carry the extended sections, comparison 
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('BPF, xisto and alternative-oil pages mark up their visible questions as FAQPage; brand and BTE titles are disambiguated', () => {
+  const root = construir();
+  try {
+    const dist = join(root, 'dist');
+    for (const slug of ['oleo-bpf', 'oleo-de-xisto', 'oleos-alternativos']) {
+      const html = readFileSync(join(dist, 'produtos', slug, 'index.html'), 'utf8');
+      const faq = blocosLd(html).find(b => b['@type'] === 'FAQPage');
+      assert.ok(faq, `${slug}: FAQPage`);
+      // Cada pergunta do schema aparece como <h3> visível na página, e as respostas não levam HTML.
+      for (const q of faq.mainEntity) {
+        assert.ok(html.includes(`<h3>${q.name}</h3>`), `${slug}: pergunta visível "${q.name}"`);
+        assert.doesNotMatch(q.acceptedAnswer.text, /<[a-z]/i);
+      }
+    }
+    const bpf = blocosLd(readFileSync(join(dist, 'produtos', 'oleo-bpf', 'index.html'), 'utf8')).find(b => b['@type'] === 'FAQPage');
+    assert.ok(bpf.mainEntity.some(q => q.name === 'Qual é o pedido mínimo de óleo BPF?'));
+
+    const home = readFileSync(join(dist, 'index.html'), 'utf8');
+    const tituloHome = home.match(/<title>([^<]*)<\/title>/)[1];
+    assert.match(tituloHome, /Nuxem Oil$/);
+    assert.ok(tituloHome.length <= 60);
+    assert.match(home.match(/<meta name="description" content="([^"]+)"/)[1], /^Nuxem Oil \(Salto\/SP\)/);
+    const bte = readFileSync(join(dist, 'produtos', 'oleo-bte', 'index.html'), 'utf8');
+    assert.match(bte.match(/<title>([^<]*)<\/title>/)[1], /Baixo Teor de Enxofre/);
+
+    // A empresa tem um único tipo em todo o site: nenhum nó #organizacao declarado como Organization.
+    for (const arquivo of paginasHtml(dist)) {
+      assert.doesNotMatch(readFileSync(arquivo, 'utf8'), /"@type":"Organization","@id":"https:\/\/nuxemoil\.com\.br\/#organizacao"/, arquivo);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

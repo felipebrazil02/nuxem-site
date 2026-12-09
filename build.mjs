@@ -433,6 +433,9 @@ for (const p of PRODUTOS) {
     : p.slug === 'oleo-de-xisto' ? comercialXisto(EMPRESA) : null;
   const extra = APROFUNDAMENTO[p.slug];
   const faqCompleto = [...p.faq, ...(extra?.faq || [])];
+  // O FAQPage repete exatamente as perguntas visíveis: as comerciais (BPF/xisto) e as do produto.
+  const faqComercial = [...(comercial?.perguntas || '').matchAll(/<h3>([^]*?)<\/h3>\s*<p>([^]*?)<\/p>/g)].map(([, p, r]) => ({ p, r }));
+  const faqSchema = [...faqComercial, ...faqCompleto];
   const secoesExtra = (extra?.secoes || []).map(sec => `<h2>${sec.titulo}</h2>\n  ${sec.blocos.map(b => (b.startsWith('<') ? b : `<p>${b}</p>`)).join('\n  ')}`).join('\n  ');
   salvar(join('produtos', p.slug), layout({
     title: p.title, description: p.description, caminho: `produtos/${p.slug}`,
@@ -447,10 +450,10 @@ for (const p of PRODUTOS) {
       // A página continua indexável; não criar preços ou avaliações para obter rich results.
       url: `${EMPRESA.dominio}/produtos/${p.slug}/`,
     },
-    jsonLdExtra: extra?.faq?.length ? [{
+    jsonLdExtra: faqSchema.length ? [{
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: faqCompleto.map(q => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r.replace(/<[^>]+>/g, '') } })),
+      mainEntity: faqSchema.map(q => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r.replace(/<[^>]+>/g, '') } })),
     }] : [],
     conteudo: `
 <div class="pagina-topo"><div class="container">
@@ -490,8 +493,8 @@ salvar(PILAR.slug, layout({
     '@context': 'https://schema.org', '@type': 'Article',
     headline: PILAR.h1, description: PILAR.description, inLanguage: 'pt-BR',
     image: `${EMPRESA.dominio}/imagens/hero-usina-asfalto.webp`,
-    author: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, url: `${EMPRESA.dominio}/` },
-    publisher: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, logo: ORGANIZACAO.logo },
+    author: { '@type': 'LocalBusiness', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, url: `${EMPRESA.dominio}/` },
+    publisher: { '@type': 'LocalBusiness', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, logo: ORGANIZACAO.logo },
     mainEntityOfPage: `${EMPRESA.dominio}/${PILAR.slug}/`,
   },
   conteudo: `
@@ -644,8 +647,8 @@ salvar(GUIA_XISTO.slug, layout({
     '@context': 'https://schema.org', '@type': 'Article',
     headline: GUIA_XISTO.h1, description: GUIA_XISTO.description,
     datePublished: '2026-10-19', dateModified: '2026-10-19', inLanguage: 'pt-BR',
-    author: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, url: `${EMPRESA.dominio}/` },
-    publisher: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, logo: ORGANIZACAO.logo },
+    author: { '@type': 'LocalBusiness', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, url: `${EMPRESA.dominio}/` },
+    publisher: { '@type': 'LocalBusiness', '@id': ID_ORGANIZACAO, name: EMPRESA.nome, logo: ORGANIZACAO.logo },
     image: `${EMPRESA.dominio}/imagens/hero-usina-asfalto.webp`,
     mainEntityOfPage: `${EMPRESA.dominio}/${GUIA_XISTO.slug}/`,
   },
@@ -717,8 +720,8 @@ for (const p of posts) {
       inLanguage: p.language === 'pt' ? 'pt-BR' : p.language,
       // Sem capa própria, usa a mesma imagem que a página já declara em og:image.
       image: `${EMPRESA.dominio}${capa || '/imagens/hero-usina-asfalto.webp'}`,
-      author: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: 'Nuxem', url: `${EMPRESA.dominio}/` },
-      publisher: { '@type': 'Organization', '@id': ID_ORGANIZACAO, name: 'Nuxem', logo: ORGANIZACAO.logo },
+      author: { '@type': 'LocalBusiness', '@id': ID_ORGANIZACAO, name: 'Nuxem', url: `${EMPRESA.dominio}/` },
+      publisher: { '@type': 'LocalBusiness', '@id': ID_ORGANIZACAO, name: 'Nuxem', logo: ORGANIZACAO.logo },
       mainEntityOfPage: `${EMPRESA.dominio}/blog/${p.slug}/`,
     },
     conteudo: `
