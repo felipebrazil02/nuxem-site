@@ -429,8 +429,8 @@ export const PRODUTOS = [
     "imagem": "produto-oleo-bpf.webp",
     "imagemAlt": "Imagem ilustrativa de óleo combustível para uso industrial",
     "resumo": "Óleo BTE: avalie o teor de enxofre documentado, a viscosidade e a aplicação no seu processo térmico.",
-    "title": "Óleo BTE em SP, MG e PR | Especificação e Cotação | Nuxem",
-    "description": "Consulte óleo BTE para caldeiras e fornos em SP, MG e PR. Compare teor de enxofre, viscosidade, documentação e custo entregue. Solicite cotação.",
+    "title": "Óleo BTE (Baixo Teor de Enxofre) em SP, MG e PR | Nuxem",
+    "description": "Óleo combustível BTE (baixo teor de enxofre) para caldeiras e fornos em SP, MG e PR. Compare enxofre, viscosidade e documentação. Solicite cotação.",
     "specs": [
       [
         "Viscosidade",
@@ -699,8 +699,9 @@ export const SOLUCOES = [
 export const SETORES_BPF_XISTO = ['oleo-bpf-para-a-industria-de-papel-e-celulose', 'oleo-bpf-para-industria-textil-vapor-em-tinturarias-e-lavanderias', 'oleo-bpf-para-a-industria-ceramica-fornos-secadores-e-abastecimento', 'oleo-bpf-para-laticinios-e-agroindustria-de-leite-em-mg', 'oleo-bpf-para-geracao-de-vapor-na-industria-de-alimentos'];
 
 export const HOME = {
-  title: 'Fornecedor de Óleo BPF e Óleo de Xisto em SP, MG, PR | Nuxem',
-  description: 'Óleo BPF, óleo de xisto e combustíveis industriais para caldeiras, usinas de asfalto e fundições em SP, MG e PR. Frota própria e atendimento 24h.',
+  // "Nuxem Oil" + Salto/SP: separa a marca de "Nuxe" (cosméticos) nas buscas pelo nome.
+  title: 'Fornecedor de Óleo BPF e Xisto em SP, MG, PR | Nuxem Oil',
+  description: 'Nuxem Oil (Salto/SP): óleo BPF, óleo de xisto e combustíveis industriais para caldeiras, usinas de asfalto e fundições em SP, MG e PR. Atendimento 24h.',
   heroTitulo: 'Óleo BPF e combustíveis industriais para sua operação não parar',
   heroTexto: 'Fornecimento para caldeiras, usinas de asfalto e fundições em São Paulo, Minas Gerais e Paraná — com frota própria, produção sob demanda e atendimento 24 horas.',
 };
